@@ -1,6 +1,6 @@
 // Trader Leq offline support: the app keeps working with no internet.
 // Pages are fetched fresh when online (so updates arrive), and served from cache when offline.
-const CACHE = 'trader-leq-v1';
+const CACHE = 'trader-leq-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
