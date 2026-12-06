@@ -983,6 +983,122 @@
   .rep-bars { margin-bottom: 14px; }
   @keyframes growUp { from { transform: scaleY(0); } }
 
+  /* finance */
+  .fin-modal { max-width: 1100px; }
+  .fin-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 18px; }
+  .fin-top .rep-nav { margin: 0; }
+  .fin-top-acts { display: flex; gap: 8px; }
+  .fin-top-acts .btn { padding: 8px 14px; }
+  #finSplitBtn.on { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+  .fin-panel { border: 1px solid var(--border); background: var(--panel-2); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+  .fin-lbl { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); font-weight: 600; }
+  .fin-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }
+  .fin-income { --c: var(--win); background: radial-gradient(420px 170px at 0% 0%, var(--win-soft), transparent 70%), var(--panel-2); }
+  .fin-big { font: 800 40px/1.05 var(--f-display); letter-spacing: -0.035em; margin: 6px 0 12px; color: var(--win); }
+  .fin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .fin-stat { padding: 10px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border-soft); min-width: 0; }
+  .fin-stat .v { font: 700 22px var(--f-display); margin-top: 4px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fin-stat .v.amber { color: var(--amber); } .fin-stat .v.win { color: var(--win); } .fin-stat .v.loss { color: var(--loss); }
+  .fin-flow { display: flex; gap: 3px; height: 14px; margin: 16px 0 10px; }
+  .fin-flow > span { position: relative; flex: var(--w) 1 0; min-width: 4px; border-radius: 5px; overflow: hidden; background: color-mix(in oklab, var(--c) 20%, transparent); }
+  .fin-flow > span > i { position: absolute; inset: 0 auto 0 0; width: var(--f); background: var(--c); transition: width .6s var(--ease); }
+  .fin-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-soft); }
+  .fin-legend span { display: flex; align-items: center; gap: 7px; }
+  .fin-legend em { font: 600 11px var(--f-mono); font-style: normal; color: var(--text-faint); }
+  .fin-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in oklab, var(--c) 22%, transparent); flex-shrink: 0; }
+  .fin-insight { margin-top: 14px; padding: 10px 12px; border-radius: 11px; font-size: 13px; line-height: 1.45; background: var(--panel); border: 1px solid var(--border-soft); color: var(--text-soft); }
+  .fin-insight b { color: var(--text); }
+  .fin-insight.warn { border-color: color-mix(in oklab, var(--amber) 40%, transparent); background: color-mix(in oklab, var(--amber) 9%, var(--panel)); }
+  .fin-insight.bad { border-color: var(--loss-border); background: color-mix(in oklab, var(--loss) 9%, var(--panel)); }
+  .fin-insight.good { border-color: var(--win-border); background: color-mix(in oklab, var(--win) 8%, var(--panel)); }
+
+  .fin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .fin-bk { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px;
+    background: radial-gradient(380px 150px at 100% 0%, color-mix(in oklab, var(--c) 11%, transparent), transparent 70%), var(--panel-2);
+    transition: border-color .25s; }
+  .fin-bk:hover { border-color: color-mix(in oklab, var(--c) 35%, var(--border)); }
+  .fin-bk header { display: flex; align-items: center; gap: 9px; font: 700 15px var(--f-display); }
+  .fin-tag { font: 600 10px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); border: 1px solid var(--border); border-radius: 99px; padding: 2px 7px; }
+  .fin-pct { margin-left: auto; font: 700 12px var(--f-mono); color: var(--c); border: 1px solid color-mix(in oklab, var(--c) 40%, transparent); background: color-mix(in oklab, var(--c) 12%, transparent); padding: 3px 9px; border-radius: 99px; }
+  .fin-amt { margin-top: 12px; font: 800 26px var(--f-display); letter-spacing: -0.03em; color: var(--c); }
+  .fin-amt small { font: 600 15px var(--f-display); color: var(--text-faint); letter-spacing: -0.01em; }
+  .fin-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 3px; }
+  .fin-sub i { font-style: normal; color: var(--text-faint); }
+  .fin-sub .bad { color: var(--loss-label); font-weight: 700; } .fin-sub .good { color: var(--win-label); font-weight: 700; }
+  .fin-bar { position: relative; height: 7px; border-radius: 99px; background: var(--panel-3); margin: 12px 0 14px; }
+  .fin-bar > i { position: absolute; inset: 0 auto 0 0; width: var(--f); border-radius: inherit; background: var(--c); box-shadow: 0 0 12px -2px var(--c); transition: width .6s var(--ease); }
+  .fin-bk.over .fin-bar > i { background: var(--loss); box-shadow: 0 0 12px -2px var(--loss); }
+  .fin-bar > em { position: absolute; top: -4px; bottom: -4px; left: var(--p); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--text-soft); }
+
+  .fin-add { display: grid; grid-template-columns: minmax(0, 1fr) 110px 38px; gap: 6px; }
+  .fin-add input, .fin-edit input { font-size: 13.5px; padding: 9px 11px; border: 1px solid var(--border); background: var(--panel); border-radius: 10px; color: var(--text); width: 100%; min-width: 0; transition: border-color .2s, box-shadow .2s; }
+  .fin-add input:focus, .fin-edit input:focus { outline: none; border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .fin-add input[type=number], .fin-edit input[type=number] { font-family: var(--f-mono); }
+  .fin-add button { border: 1px solid var(--border); background: var(--panel); color: var(--text); border-radius: 10px; font-size: 18px; line-height: 1; cursor: pointer; transition: all .2s var(--ease); }
+  .fin-add button:hover { background: var(--c); color: var(--bg); border-color: transparent; }
+  .fin-shake { animation: finShake .35s; border-color: var(--loss-border) !important; }
+  @keyframes finShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .fin-list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; max-height: 236px; overflow-y: auto; }
+  .fin-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto 24px; align-items: center; gap: 8px; padding: 8px 8px 8px 11px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border-soft); font-size: 13px; cursor: pointer; transition: border-color .2s; }
+  .fin-row:hover { border-color: var(--border-hi); }
+  .fin-row .d { font: 500 11.5px var(--f-mono); color: var(--text-faint); }
+  .fin-row .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fin-row .a { font: 600 13px var(--f-mono); }
+  .fin-row .src { font: 600 10px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; }
+  .fin-row .x, .fin-srow .x { opacity: 0; border: none; background: none; color: var(--text-faint); cursor: pointer; font-size: 12px; padding: 4px; border-radius: 6px; transition: opacity .15s, color .15s, background .15s; }
+  .fin-row:hover .x, .fin-srow .x { opacity: 1; }
+  .fin-row .x:hover, .fin-srow .x:hover { color: var(--loss); background: var(--loss-soft); }
+  .fin-row.fin-edit { grid-template-columns: 130px minmax(0, 1fr) 100px 30px; cursor: default; padding: 5px; border-color: var(--accent-border); }
+  .fin-edit input { padding: 6px 8px; font-size: 13px; }
+  .fin-edit .ok { border: none; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 800; height: 30px; cursor: pointer; }
+  .fin-empty { font-size: 12.5px; color: var(--text-faint); padding: 8px 2px; }
+  .fin-chip { display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 10px; text-align: left; border: 1px dashed var(--accent-border); background: var(--accent-soft); color: var(--text-soft); font-size: 12.5px; padding: 8px 11px; border-radius: 10px; cursor: pointer; transition: border-style .2s, color .2s; }
+  .fin-chip:hover { border-style: solid; color: var(--text); }
+  .fin-chip b { color: var(--accent); margin-left: auto; white-space: nowrap; }
+
+  .fin-year { margin-top: 14px; }
+  .fin-year-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 700 15px var(--f-display); }
+  .fin-year-head span { display: flex; align-items: center; gap: 6px; font: 500 12px var(--f-body); color: var(--text-soft); }
+  .fin-year-head .k { width: 9px; height: 9px; border-radius: 3px; margin-left: 8px; }
+  .k.in, .fin-ycol .bars i.in { background: var(--win); }
+  .k.out, .fin-ycol .bars i.out { background: var(--amber); }
+  .fin-year-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; height: 120px; margin-top: 12px; }
+  .fin-ycol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; padding: 6px 0 4px; border: 1px solid transparent; background: none; border-radius: 10px; cursor: pointer; transition: background .2s; }
+  .fin-ycol .bars { height: 82px; display: flex; align-items: flex-end; justify-content: center; gap: 3px; width: 100%; }
+  .fin-ycol .bars i { width: 30%; max-width: 13px; height: var(--h); border-radius: 4px 4px 2px 2px; transform-origin: bottom; animation: growUp .6s var(--ease) both; }
+  .fin-ycol span { font: 600 10.5px var(--f-mono); color: var(--text-faint); }
+  .fin-ycol:hover { background: var(--panel-3); }
+  .fin-ycol.on { background: var(--accent-soft); border-color: var(--accent-border); }
+  .fin-ycol.on span { color: var(--accent); }
+
+  .fin-split { margin-bottom: 14px; border-color: var(--accent-border); animation: popIn .25s var(--ease); }
+  .fin-split-head { display: flex; flex-direction: column; gap: 3px; margin-bottom: 12px; }
+  .fin-split-head b { font: 700 15px var(--f-display); }
+  .fin-split-head span { font-size: 12.5px; color: var(--text-faint); }
+  .fin-srows { display: flex; flex-direction: column; gap: 6px; }
+  .fin-srow { display: grid; grid-template-columns: 30px minmax(0, 1fr) 180px 96px 90px 26px; align-items: center; gap: 8px; }
+  .fin-srow input, .fin-srow select { font-size: 13.5px; padding: 8px 10px; border: 1px solid var(--border); background: var(--panel); border-radius: 10px; color: var(--text); width: 100%; min-width: 0; }
+  .fin-srow input:focus, .fin-srow select:focus { outline: none; border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .fin-sw { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--panel); background: var(--c); box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
+  .fin-pctin { position: relative; }
+  .fin-pctin input { padding-right: 26px; font-family: var(--f-mono); }
+  .fin-pctin span { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--text-faint); font: 600 12px var(--f-mono); pointer-events: none; }
+  .fin-sprev { font: 600 12.5px var(--f-mono); color: var(--text-soft); text-align: right; }
+  .fin-split-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .fin-split-foot .right { display: flex; gap: 8px; margin-left: auto; }
+  .fin-split-add { border: 1px dashed var(--border-hi); background: none; color: var(--text-soft); font: 600 12.5px var(--f-body); padding: 7px 12px; border-radius: 9px; cursor: pointer; }
+  .fin-split-add:hover { color: var(--text); border-color: var(--accent-border); }
+  .fin-total { font: 700 12px var(--f-mono); padding: 4px 10px; border-radius: 99px; }
+  .fin-total.ok { color: var(--win-label); background: var(--win-soft); }
+  .fin-total.bad { color: var(--amber); background: color-mix(in oklab, var(--amber) 13%, transparent); }
+
+  @media (max-width: 820px) {
+    .fin-hero, .fin-grid { grid-template-columns: 1fr; }
+    .fin-srow { grid-template-columns: 30px minmax(0, 1fr) 90px 26px; }
+    .fin-srow select, .fin-sprev { display: none; }
+    .fin-big { font-size: 32px; }
+  }
+
   /* settings */
   .set-sec { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); margin: 6px 0 10px; }
   .set-help { font-size: 12.5px; color: var(--text-faint); margin-top: 4px; line-height: 1.45; }
@@ -1291,6 +1407,7 @@
     <div class="rail-btn" id="railProp" title="Prop Firms" data-label="Prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div>
     <div class="rail-btn" id="railGallery" title="Screenshot gallery (G)" data-label="Gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg></div>
     <div class="rail-btn" id="railReport" title="Monthly report card (R)" data-label="Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg></div>
+    <div class="rail-btn" id="railFinance" title="Finance — monthly money plan (F)" data-label="Finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h.01"/><path d="M20 11h-4a2.5 2.5 0 0 0 0 5h4"/></svg></div>
     <div class="rail-spacer"></div>
     <div class="rail-btn" id="railSearch" title="Command palette (Ctrl+K)" data-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
     <div class="rail-btn" id="railSettings" title="Settings" data-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
@@ -1781,6 +1898,26 @@
   </div>
 </div>
 
+<!-- V2: finance -->
+<div class="overlay" id="financeOverlay">
+  <div class="card fin-modal">
+    <button class="close-x" id="finClose" type="button">✕ close</button>
+    <div class="brand-overline" style="margin-top:6px;">Finance · money plan</div>
+    <div class="fin-top">
+      <div class="rep-nav">
+        <button type="button" class="arrow-btn" id="finPrev">←</button>
+        <h2 id="finTitle">—</h2>
+        <button type="button" class="arrow-btn" id="finNext">→</button>
+      </div>
+      <div class="fin-top-acts">
+        <button type="button" class="btn ghost" id="finToday">This month</button>
+        <button type="button" class="btn ghost" id="finSplitBtn">Edit split</button>
+      </div>
+    </div>
+    <div id="finBody"></div>
+  </div>
+</div>
+
 <!-- V2: settings -->
 <div class="overlay" id="settingsOverlay">
   <div class="card">
@@ -1840,7 +1977,7 @@
       <div><kbd>Ctrl</kbd> <kbd>K</kbd></div><div>Command palette</div>
       <div><kbd>N</kbd></div><div>New trade</div>
       <div><kbd>T</kbd> <kbd>C</kbd> <kbd>P</kbd></div><div>Table · Calendar · Prop firms</div>
-      <div><kbd>G</kbd> <kbd>R</kbd></div><div>Gallery · Report card</div>
+      <div><kbd>G</kbd> <kbd>R</kbd> <kbd>F</kbd></div><div>Gallery · Report card · Finance</div>
       <div><kbd>←</kbd> <kbd>→</kbd></div><div>Previous / next month or period (and screenshots)</div>
       <div><kbd>Ctrl</kbd> <kbd>S</kbd></div><div>Save the open trade or note</div>
       <div><kbd>Esc</kbd></div><div>Close the open window</div>
@@ -3611,7 +3748,7 @@
         if (dataUrl) images[id] = dataUrl;
         backupBtn.textContent = 'Preparing… ' + Object.keys(images).length + '/' + allImageIds.size;
       }
-      const backup = { exportedAt: new Date().toISOString(), trades, images, prop, tagLib, dayNotes, dayRules, settings };
+      const backup = { exportedAt: new Date().toISOString(), trades, images, prop, tagLib, dayNotes, dayRules, settings, finance };
       if (await saveFile('trader-leq-journal2-backup-' + todayStr + '.json', JSON.stringify(backup))) toast('Backup downloaded');
     } catch(err){
       console.error(err);
@@ -3664,6 +3801,15 @@
         if (data.dayNotes && typeof data.dayNotes === 'object'){ Object.assign(dayNotes, data.dayNotes); await safeSet(NOTES_KEY, JSON.stringify(dayNotes)); }
         if (data.dayRules && typeof data.dayRules === 'object'){ Object.assign(dayRules, data.dayRules); await safeSet(RULES_KEY, JSON.stringify(dayRules)); }
         if (data.settings && typeof data.settings === 'object'){ settings = Object.assign(settings, data.settings); await safeSet(SETTINGS_KEY, JSON.stringify(settings)); }
+        if (data.finance && data.finance.months && typeof data.finance.months === 'object'){
+          const addNew = (have, more) => { const ids = new Set(have.map(x => x.id)); (more || []).forEach(x => { if (!ids.has(x.id)) have.push(x); }); };
+          for (const [k, v] of Object.entries(data.finance.months)){
+            const cur = finance.months[k];
+            if (!cur) finance.months[k] = v;
+            else { addNew(cur.income, v.income); addNew(cur.entries, v.entries); if (!(cur.buckets || []).length) cur.buckets = v.buckets; }
+          }
+          await safeSet(FIN_KEY, JSON.stringify(finance));
+        }
         const byId = new Map(trades.map(t => [t.id, t]));
         data.trades.forEach(t => byId.set(t.id, t));
         trades = Array.from(byId.values());
@@ -4549,7 +4695,7 @@
         imageFiles[id] = 'screenshots/' + fname;
       }
       const data = { app: 'Trader Leq', format: 'folder-backup-1', exportedAt: new Date().toISOString(),
-        trades, prop, tagLib, dayNotes, dayRules, settings, imageFiles };
+        trades, prop, tagLib, dayNotes, dayRules, settings, finance, imageFiles };
       const json = JSON.stringify(data);
       await writeFile(bkDir, 'trader-leq-journal.json', json);
       // one dated copy per day, so a mistake can always be undone
@@ -5158,6 +5304,7 @@
       { k: 'Prop firms', hint: 'P', run: () => switchTab('prop') },
       { k: 'Screenshot gallery', hint: 'G', run: openGallery },
       { k: 'Monthly report card', hint: 'R', run: openReport },
+      { k: 'Finance · monthly money plan', hint: 'F', run: openFinance },
       { k: 'Pros & Cons stats', run: () => $('pcBtn').click() },
       { k: 'Download backup', run: () => $('backupBtn').click() },
       { k: 'Restore from backup', run: () => $('restoreBtn').click() },
@@ -5213,7 +5360,7 @@
     ['reportOverlay', () => $('reportOverlay').classList.remove('open')],
     ['pcOverlay', () => $('pcClose').click()], ['accOverlay', () => closeRowModal()],
     ['formOverlay', () => closeForm()], ['dayListOverlay', () => closeDayList()],
-    ['galleryOverlay', closeGallery],
+    ['galleryOverlay', closeGallery], ['financeOverlay', closeFinance],
   ];
   function anyModalOpen(){ return CLOSERS.some(([id]) => isOpen(id)) || isOpen('askOverlay'); }
   document.addEventListener('keydown', e => {
@@ -5251,12 +5398,280 @@
     const act = {
       n: () => openForm(null), N: () => openForm(null),
       t: () => switchTab('table'), c: () => switchTab('calendar'), p: () => switchTab('prop'),
-      g: openGallery, r: openReport, '?': openKeys,
+      g: openGallery, r: openReport, f: openFinance, '?': openKeys,
       ArrowLeft: () => { const b = activeTab === 'calendar' ? 'prevMonthBtn' : activeTab === 'prop' ? 'periodPrev' : 'tablePrevBtn'; if (!$(b).disabled) $(b).click(); },
       ArrowRight: () => { const b = activeTab === 'calendar' ? 'nextMonthBtn' : activeTab === 'prop' ? 'periodNext' : 'tableNextBtn'; if (!$(b).disabled) $(b).click(); },
     }[k];
     if (act){ e.preventDefault(); act(); }
   });
+
+  // ---------- Finance: a money plan for each month ----------
+  const FIN_KEY = 'journal2:finance';
+  var finance = { months: {} };
+  const FIN_COLORS = ['amber', 'loss', 'long', 'win', 'accent', 'data', 'short'];
+  const FIN_DEFAULT = [
+    { id: 'b_spend', name: 'Spendings', pct: 50, color: 'amber', kind: 'spend' },
+    { id: 'b_trade', name: 'Trading', pct: 25, color: 'loss', kind: 'spend' },
+    { id: 'b_inv', name: 'Investments', pct: 15, color: 'long', kind: 'save' },
+    { id: 'b_save', name: 'Savings', pct: 10, color: 'win', kind: 'save' },
+  ];
+  let finY = today.getFullYear(), finM = today.getMonth(), finDraft = null, finEdit = null;
+  const finUid = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const finKey = (y, m) => y + '-' + String(m + 1).padStart(2, '0');
+  const finSum = list => list.reduce((s, x) => s + (Number(x.amt) || 0), 0);
+  function fm(v){
+    const n = Math.abs(v);
+    return (v < 0 ? '-$' : '$') + n.toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+  function finTemplate(mk){
+    const prev = Object.keys(finance.months).filter(k => k < mk && (finance.months[k].buckets || []).length).sort().pop();
+    return (prev ? finance.months[prev].buckets : FIN_DEFAULT).map(b => Object.assign({}, b));
+  }
+  function finMonth(mk, create){
+    let m = finance.months[mk];
+    if (!m){ m = { income: [], buckets: finTemplate(mk), entries: [] }; if (create) finance.months[mk] = m; }
+    return m;
+  }
+  async function finSave(){ await safeSet(FIN_KEY, JSON.stringify(finance)); }
+  function finDefaultDate(mk){ return todayStr.slice(0, 7) === mk ? todayStr : mk + '-01'; }
+  function finShortDate(d){ if (!d) return ''; const p = d.split('-'); return MONTH_NAMES[Number(p[1]) - 1].slice(0, 3) + ' ' + Number(p[2]); }
+  const finNewest = list => list.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  function finPropItems(mk, used){
+    const accs = new Map(((prop && prop.accounts) || []).map(a => [a.id, a]));
+    const ents = ((prop && prop.entries) || []).filter(e => (e.date || '').slice(0, 7) === mk && !used.has('prop:' + e.id));
+    const item = e => ({ id: finUid(), src: 'prop:' + e.id, amt: Number(e.amount) || 0, date: e.date,
+      label: ((accs.get(e.accountId) || {}).firm || 'Prop') + ' · ' + (KIND_LABELS[e.kind] || e.kind) });
+    return { pays: ents.filter(e => e.kind === 'payout').map(item), costs: ents.filter(e => e.kind !== 'payout').map(item) };
+  }
+  function finCostBucket(m){
+    return m.buckets.find(b => /trad|prop/i.test(b.name)) || m.buckets.find(b => b.kind !== 'save') || m.buckets[0];
+  }
+
+  function finRow(e, kind){
+    if (finEdit === e.id) return `<div class="fin-row fin-edit" data-id="${e.id}" data-kind="${kind}">
+      <input type="date" data-e="date" value="${esc(e.date || '')}"><input data-e="label" value="${esc(e.label)}"><input type="number" step="any" min="0" data-e="amt" value="${e.amt}">
+      <button type="button" class="ok" data-act="editSave" title="Save (Enter)">✓</button></div>`;
+    return `<div class="fin-row" data-id="${e.id}" data-kind="${kind}" title="Click to edit">
+      <span class="d">${finShortDate(e.date)}</span><span class="n">${esc(e.label)}</span>${e.src ? '<span class="src">Prop</span>' : '<span></span>'}
+      <span class="a">${fm(e.amt)}</span><button type="button" class="x" data-act="del" title="Delete">✕</button></div>`;
+  }
+  function finAddRow(where, ph){
+    return `<div class="fin-add" data-add="${where}"><input data-f="label" placeholder="${ph}" autocomplete="off"><input type="number" step="any" min="0" data-f="amt" placeholder="Amount"><button type="button" data-act="add" title="Add (Enter)">+</button></div>`;
+  }
+
+  function renderFinance(){
+    const mk = finKey(finY, finM), m = finMonth(mk, false), nowMk = todayStr.slice(0, 7);
+    $('finTitle').textContent = MONTH_NAMES[finM] + ' ' + finY;
+    $('finSplitBtn').classList.toggle('on', !!finDraft);
+    const income = finSum(m.income);
+    const dim = new Date(finY, finM + 1, 0).getDate();
+    const isNow = mk === nowMk, pace = isNow ? today.getDate() / dim : (mk < nowMk ? 1 : 0);
+    const used = new Set([...m.income, ...m.entries].map(x => x.src).filter(Boolean));
+    const pi = finPropItems(mk, used);
+    const costB = finCostBucket(m);
+    const bks = m.buckets.map(b => {
+      const budget = income * (Number(b.pct) || 0) / 100, ents = m.entries.filter(e => e.b === b.id), spent = finSum(ents);
+      return { b, budget, ents, spent, left: budget - spent, frac: budget > 0 ? spent / budget : (spent > 0 ? 1 : 0), save: b.kind === 'save' };
+    });
+    const spent = bks.filter(x => !x.save).reduce((a, x) => a + x.spent, 0);
+    const aside = bks.filter(x => x.save).reduce((a, x) => a + x.spent, 0);
+    const left = income - spent - aside;
+    const pctTotal = m.buckets.reduce((a, b) => a + (Number(b.pct) || 0), 0);
+
+    // one line that tells you what matters most right now
+    let ins = '', insCls = '';
+    const over = bks.filter(x => !x.save && x.left < -0.005).sort((a, b) => a.left - b.left)[0];
+    const fast = isNow ? bks.filter(x => !x.save && x.budget > 0 && x.frac > pace + 0.15 && x.frac <= 1).sort((a, b) => b.frac - a.frac)[0] : null;
+    if (!income && !m.entries.length) ins = 'Add this month’s income on the left — every category then gets its budget from your split.';
+    else if (!income){ ins = 'You’ve logged spending but no income yet for this month.'; insCls = 'warn'; }
+    else if (over){ ins = `<b>${esc(over.b.name)}</b> is over budget by <b>${fm(-over.left)}</b>.`; insCls = 'bad'; }
+    else if (Math.round(pctTotal) !== 100){ ins = `Your split adds up to <b>${pctTotal}%</b>, not 100% — click <b>Edit split</b> to fix it.`; insCls = 'warn'; }
+    else if (fast){ ins = `<b>${esc(fast.b.name)}</b>: ${Math.round(fast.frac * 100)}% used, but the month is only ${Math.round(pace * 100)}% done — slow down a little.`; insCls = 'warn'; }
+    else if (isNow){
+      const room = bks.filter(x => !x.save).reduce((a, x) => a + Math.max(0, x.left), 0), daysLeft = dim - today.getDate() + 1;
+      ins = `On track. <b>${fm(room)}</b> left to spend over the next ${daysLeft} day${daysLeft === 1 ? '' : 's'} — about <b>${fm(Math.floor(room / daysLeft))}</b> a day.`; insCls = 'good';
+    } else if (mk < nowMk) {
+      ins = `Month closed: you put aside <b>${fm(aside)}</b> (${income ? Math.round(aside / income * 100) : 0}% of income)` + (left > 0 ? ` and <b>${fm(left)}</b> was never used.` : '.'); insCls = aside > 0 ? 'good' : '';
+    } else ins = 'Planning ahead — add the income you expect and the split does the rest.';
+
+    // split editor
+    let split = '';
+    if (finDraft){
+      split = `<section class="fin-panel fin-split">
+        <div class="fin-split-head"><b>Split for ${MONTH_NAMES[finM]}</b><span>Each category gets this share of the month’s income. Months you haven’t started yet copy your latest split.</span></div>
+        <div class="fin-srows">${finDraft.map((b, i) => `<div class="fin-srow" data-i="${i}" style="--c: var(--${b.color})">
+          <button type="button" class="fin-sw" data-act="spColor" title="Change colour"></button>
+          <input data-sf="name" value="${esc(b.name)}" placeholder="Category name">
+          <select data-sf="kind"><option value="spend"${b.kind !== 'save' ? ' selected' : ''}>Spending</option><option value="save"${b.kind === 'save' ? ' selected' : ''}>Goal (save / invest)</option></select>
+          <div class="fin-pctin"><input type="number" min="0" max="100" step="any" data-sf="pct" value="${b.pct}"><span>%</span></div>
+          <span class="fin-sprev">${fm(income * (Number(b.pct) || 0) / 100)}</span>
+          <button type="button" class="x" data-act="spDel" title="Remove">✕</button></div>`).join('')}</div>
+        <div class="fin-split-foot"><button type="button" class="fin-split-add" data-act="spAdd">+ Add category</button>
+          <span class="fin-total" id="finTotal"></span>
+          <div class="right"><button type="button" class="btn ghost" data-act="spCancel">Cancel</button><button type="button" class="btn primary" data-act="spSave">Save split</button></div></div>
+      </section>`;
+    }
+
+    const payChip = pi.pays.length ? `<button type="button" class="fin-chip" data-act="propPays"><span>${pi.pays.length} payout${pi.pays.length === 1 ? '' : 's'} logged in Prop Firms this month</span><b>+ Add ${fm(finSum(pi.pays))}</b></button>` : '';
+    const hero = `<div class="fin-hero">
+      <section class="fin-panel fin-income">
+        <div class="fin-lbl">Income</div>
+        <div class="fin-big">${fm(income)}</div>
+        ${payChip}
+        ${finAddRow('income', 'Salary, payout, gift…')}
+        <div class="fin-list">${m.income.length ? finNewest(m.income).map(e => finRow(e, 'income')).join('') : '<div class="fin-empty">No income added for this month yet.</div>'}</div>
+      </section>
+      <section class="fin-panel fin-plan">
+        <div class="fin-stats">
+          <div class="fin-stat"><div class="fin-lbl">Spent</div><div class="v amber">${fm(spent)}</div></div>
+          <div class="fin-stat"><div class="fin-lbl">Saved &amp; invested</div><div class="v win">${fm(aside)}</div></div>
+          <div class="fin-stat"><div class="fin-lbl">Not used yet</div><div class="v ${left < 0 ? 'loss' : ''}">${fm(left)}</div></div>
+        </div>
+        <div class="fin-flow" title="Each block is a category's share of your income; the solid part is what's used">${bks.map(x => `<span style="--c: var(--${x.b.color}); --w: ${Math.max(0.5, Number(x.b.pct) || 0)}; --f: ${Math.min(1, x.frac) * 100}%" title="${esc(x.b.name)} · ${fm(x.spent)} of ${fm(x.budget)}"><i></i></span>`).join('')}</div>
+        <div class="fin-legend">${bks.map(x => `<span style="--c: var(--${x.b.color})"><i class="fin-dot"></i>${esc(x.b.name)} <em>${x.b.pct}%</em></span>`).join('')}</div>
+        <div class="fin-insight ${insCls}">${ins}</div>
+      </section>
+    </div>`;
+
+    const cards = `<div class="fin-grid">${bks.map(x => {
+      const b = x.b, overB = !x.save && x.left < -0.005;
+      let sub;
+      if (!income) sub = 'Add income to get a budget';
+      else if (x.save) sub = x.left > 0.005 ? `<span>${fm(x.left)} to go</span>` : `<span class="good">Goal reached ✓${x.left < -0.005 ? ' · ' + fm(-x.left) + ' extra' : ''}</span>`;
+      else sub = overB ? `<span class="bad">Over by ${fm(-x.left)}</span>` : `<span>${fm(x.left)} left</span>`;
+      const costChip = b === costB && pi.costs.length ? `<button type="button" class="fin-chip" data-act="propCosts" data-b="${b.id}"><span>${pi.costs.length} prop fee${pi.costs.length === 1 ? '' : 's'} logged this month</span><b>+ Add ${fm(finSum(pi.costs))}</b></button>` : '';
+      return `<section class="fin-bk${overB ? ' over' : ''}${x.save ? ' save' : ''}" style="--c: var(--${b.color})">
+        <header><i class="fin-dot"></i><b>${esc(b.name)}</b>${x.save ? '<span class="fin-tag">Goal</span>' : ''}<span class="fin-pct">${b.pct}%</span></header>
+        <div class="fin-amt">${fm(x.spent)} <small>/ ${fm(x.budget)}</small></div>
+        <div class="fin-sub">${sub}${x.budget > 0 ? ` <i>· ${Math.round(x.frac * 100)}% ${x.save ? 'reached' : 'used'}</i>` : ''}</div>
+        <div class="fin-bar"><i style="--f: ${Math.min(1, x.frac) * 100}%"></i>${isNow && !x.save && x.budget > 0 ? `<em style="--p: ${pace * 100}%" title="Today — day ${today.getDate()} of ${dim}"></em>` : ''}</div>
+        ${costChip}
+        ${finAddRow(b.id, x.save ? 'Where did you put it?' : 'What did you spend on?')}
+        <div class="fin-list">${x.ents.length ? finNewest(x.ents).map(e => finRow(e, 'entry')).join('') : '<div class="fin-empty">Nothing here yet.</div>'}</div>
+      </section>`;
+    }).join('')}</div>`;
+
+    // the year at a glance: income vs everything that went out, per month
+    const ym = Array.from({ length: 12 }, (_, i) => { const mm = finance.months[finKey(finY, i)]; return mm ? { inc: finSum(mm.income), out: finSum(mm.entries) } : { inc: 0, out: 0 }; });
+    const ymax = Math.max(1, ...ym.map(v => Math.max(v.inc, v.out)));
+    const yInc = ym.reduce((a, v) => a + v.inc, 0), yOut = ym.reduce((a, v) => a + v.out, 0);
+    const year = `<section class="fin-panel fin-year">
+      <div class="fin-year-head"><b>${finY} at a glance</b><span><i class="k in"></i>Income ${fm(yInc)}<i class="k out"></i>Used ${fm(yOut)}</span></div>
+      <div class="fin-year-bars">${ym.map((v, i) => `<button type="button" class="fin-ycol${i === finM ? ' on' : ''}" data-act="goMonth" data-m="${i}" title="${MONTH_NAMES[i]} · in ${fm(v.inc)} · used ${fm(v.out)}">
+        <div class="bars"><i class="in" style="--h: ${v.inc ? Math.max(3, v.inc / ymax * 100) : 0}%; animation-delay: ${i * 25}ms"></i><i class="out" style="--h: ${v.out ? Math.max(3, v.out / ymax * 100) : 0}%; animation-delay: ${i * 25 + 60}ms"></i></div>
+        <span>${MONTH_NAMES[i].slice(0, 3)}</span></button>`).join('')}</div>
+    </section>`;
+
+    $('finBody').innerHTML = split + hero + cards + year;
+    if (finDraft) finUpdateTotal();
+  }
+  function finUpdateTotal(){
+    const t = finDraft.reduce((a, b) => a + (Number(b.pct) || 0), 0), el = $('finTotal');
+    if (!el) return;
+    el.className = 'fin-total ' + (Math.round(t * 100) === 10000 ? 'ok' : 'bad');
+    el.textContent = Math.round(t * 100) === 10000 ? 'Adds up to 100% ✓' : `Adds up to ${+t.toFixed(2)}% — needs 100%`;
+    const income = finSum(finMonth(finKey(finY, finM), false).income);
+    $('finBody').querySelectorAll('.fin-srow').forEach(r => { const b = finDraft[Number(r.dataset.i)]; if (b) r.querySelector('.fin-sprev').textContent = fm(income * (Number(b.pct) || 0) / 100); });
+  }
+
+  function openFinance(){
+    if (activeTab === 'calendar'){ finY = viewYear; finM = viewMonth; }
+    finDraft = null; finEdit = null;
+    renderFinance(); $('financeOverlay').classList.add('open');
+  }
+  function closeFinance(){ $('financeOverlay').classList.remove('open'); finDraft = null; finEdit = null; }
+  function finGo(d){ finM += d; if (finM < 0){ finM = 11; finY--; } if (finM > 11){ finM = 0; finY++; } finDraft = null; finEdit = null; renderFinance(); }
+
+  async function finAdd(wrap){
+    const where = wrap.dataset.add, lab = wrap.querySelector('[data-f="label"]'), amt = wrap.querySelector('[data-f="amt"]');
+    const v = Number(amt.value);
+    if (amt.value === '' || !isFinite(v) || v <= 0){ amt.focus(); amt.classList.remove('fin-shake'); void amt.offsetWidth; amt.classList.add('fin-shake'); return; }
+    const mk = finKey(finY, finM), m = finMonth(mk, true);
+    const it = { id: finUid(), label: lab.value.trim() || (where === 'income' ? 'Income' : 'Expense'), amt: v, date: finDefaultDate(mk) };
+    if (where === 'income') m.income.push(it); else { it.b = where; m.entries.push(it); }
+    await finSave(); renderFinance();
+    const nw = $('finBody').querySelector(`.fin-add[data-add="${where}"] [data-f="label"]`); if (nw) nw.focus();
+  }
+  async function finSaveEdit(row){
+    const m = finMonth(finKey(finY, finM), true), list = row.dataset.kind === 'income' ? m.income : m.entries;
+    const e = list.find(x => x.id === row.dataset.id); if (!e) return;
+    const v = Number(row.querySelector('[data-e="amt"]').value);
+    if (!isFinite(v) || v <= 0){ toast('Amount must be more than 0'); return; }
+    e.amt = v;
+    e.label = row.querySelector('[data-e="label"]').value.trim() || e.label;
+    const d = row.querySelector('[data-e="date"]').value; if (d) e.date = d;
+    finEdit = null; await finSave(); renderFinance();
+  }
+  async function finSaveSplit(){
+    const t = finDraft.reduce((a, b) => a + (Number(b.pct) || 0), 0);
+    if (Math.round(t * 100) !== 10000){ toast('Your split needs to add up to 100%'); return; }
+    if (finDraft.some(b => !b.name.trim())){ toast('Give every category a name'); return; }
+    const m = finMonth(finKey(finY, finM), true), keep = new Set(finDraft.map(b => b.id));
+    const lost = m.entries.filter(e => !keep.has(e.b));
+    if (lost.length && !(await ask(`${lost.length} item${lost.length === 1 ? '' : 's'} in the categories you removed will be deleted too.`, 'Delete and save'))) return;
+    m.entries = m.entries.filter(e => keep.has(e.b));
+    m.buckets = finDraft.map(b => ({ id: b.id, name: b.name.trim(), pct: Number(b.pct) || 0, color: b.color, kind: b.kind }));
+    finDraft = null; await finSave(); renderFinance(); toast('Split saved');
+  }
+
+  $('finBody').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-act]'), row = e.target.closest('.fin-row');
+    const act = btn && btn.dataset.act;
+    const mk = finKey(finY, finM);
+    if (act === 'add') return finAdd(btn.closest('.fin-add'));
+    if (act === 'del' && row){
+      const m = finMonth(mk, true), k = row.dataset.kind === 'income' ? 'income' : 'entries';
+      m[k] = m[k].filter(x => x.id !== row.dataset.id); await finSave(); renderFinance(); return;
+    }
+    if (act === 'editSave') return finSaveEdit(row);
+    if (act === 'goMonth'){ finM = Number(btn.dataset.m); finDraft = null; finEdit = null; return renderFinance(); }
+    if (act === 'propPays' || act === 'propCosts'){
+      const m = finMonth(mk, true), used = new Set([...m.income, ...m.entries].map(x => x.src).filter(Boolean)), pi = finPropItems(mk, used);
+      if (act === 'propPays') m.income.push(...pi.pays); else m.entries.push(...pi.costs.map(x => Object.assign(x, { b: btn.dataset.b })));
+      await finSave(); renderFinance(); toast('Added from Prop Firms'); return;
+    }
+    if (finDraft && act && act.startsWith('sp')){
+      const sr = btn.closest('.fin-srow'), i = sr ? Number(sr.dataset.i) : -1;
+      if (act === 'spColor'){ const b = finDraft[i]; b.color = FIN_COLORS[(FIN_COLORS.indexOf(b.color) + 1) % FIN_COLORS.length]; }
+      else if (act === 'spDel'){ if (finDraft.length > 1) finDraft.splice(i, 1); else toast('Keep at least one category'); }
+      else if (act === 'spAdd'){ const used = new Set(finDraft.map(b => b.color)); finDraft.push({ id: finUid(), name: '', pct: 0, color: FIN_COLORS.find(c => !used.has(c)) || 'accent', kind: 'spend' }); }
+      else if (act === 'spCancel'){ finDraft = null; }
+      else if (act === 'spSave') return finSaveSplit();
+      renderFinance();
+      if (act === 'spAdd'){ const ins = $('finBody').querySelectorAll('.fin-srow [data-sf="name"]'); ins[ins.length - 1].focus(); }
+      return;
+    }
+    if (row && !row.classList.contains('fin-edit') && !btn){
+      finEdit = row.dataset.id; renderFinance();
+      const r = $('finBody').querySelector(`.fin-row[data-id="${finEdit}"] [data-e="amt"]`); if (r){ r.focus(); r.select(); }
+    }
+  });
+  $('finBody').addEventListener('keydown', e => {
+    const add = e.target.closest('.fin-add'), row = e.target.closest('.fin-edit');
+    if (e.key === 'Enter' && add){ e.preventDefault(); finAdd(add); }
+    else if (e.key === 'Enter' && row){ e.preventDefault(); finSaveEdit(row); }
+    else if (e.key === 'Escape' && row){ e.preventDefault(); e.stopPropagation(); finEdit = null; renderFinance(); }
+  });
+  $('finBody').addEventListener('input', e => {
+    const sf = e.target.dataset.sf, r = e.target.closest('.fin-srow');
+    if (!finDraft || !sf || !r) return;
+    finDraft[Number(r.dataset.i)][sf] = e.target.value;
+    if (sf === 'pct') finUpdateTotal();
+  });
+  $('finBody').addEventListener('change', e => {
+    const r = e.target.closest('.fin-srow');
+    if (finDraft && r && e.target.dataset.sf === 'kind') finDraft[Number(r.dataset.i)].kind = e.target.value;
+  });
+  $('finSplitBtn').addEventListener('click', () => {
+    finDraft = finDraft ? null : finMonth(finKey(finY, finM), false).buckets.map(b => Object.assign({}, b));
+    finEdit = null; renderFinance();
+  });
+  $('finPrev').addEventListener('click', () => finGo(-1));
+  $('finNext').addEventListener('click', () => finGo(1));
+  $('finToday').addEventListener('click', () => { finY = today.getFullYear(); finM = today.getMonth(); finDraft = null; finEdit = null; renderFinance(); });
+  $('finClose').addEventListener('click', closeFinance);
+  $('railFinance').addEventListener('click', openFinance);
+  $('financeOverlay').addEventListener('mousedown', e => { if (e.target === $('financeOverlay')) closeFinance(); });
 
   // ---------- Wiring into the existing app ----------
   function getTableTrades(){ return applyTradeFilters(scopeTrades()); }
@@ -5327,6 +5742,7 @@
     try { const s = await safeGet(SETTINGS_KEY); if (s) settings = Object.assign(settings, JSON.parse(s)); } catch(e){}
     try { const n = await safeGet(NOTES_KEY); if (n) dayNotes = JSON.parse(n) || {}; } catch(e){}
     try { const q = await safeGet(RULES_KEY); if (q) dayRules = JSON.parse(q) || {}; } catch(e){}
+    try { const fz = await safeGet(FIN_KEY); if (fz){ const v = JSON.parse(fz); if (v && v.months) finance = v; } } catch(e){}
     renderAll();
     setTimeout(checkBackupReminder, 2500);
   })();
